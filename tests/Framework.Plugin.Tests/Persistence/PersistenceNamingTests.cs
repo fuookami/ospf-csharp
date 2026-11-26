@@ -58,11 +58,11 @@ public class PersistenceNamingTests {
     }
 
     /// <summary>
-    /// **其余四个后端本来就是真的** / The other four backends were real all along.
+    /// **其余持久化后端本来就是真的** / The other persistence backends were real all along.
     /// </summary>
     /// <remarks>
-    /// 每个后端都必须依赖一个**真实客户端类型**，而不是 `List&lt;T&gt;`：MySQL / SQLite 用 `DbContext`、Mongo 用 `IMongoDatabase`、
-    /// Redis 用 `IConnectionMultiplexer`、Kafka 用 `IProducer` / `IConsumer`。任一处退化成内存集合，这条判据就红。
+    /// 每个后端都必须依赖一个**真实客户端类型**，而不是 `List&lt;T&gt;`：MySQL / PostgreSQL / SQLite / H2 / DuckDB 用 `DbContext`、
+    /// Mongo 用 `IMongoDatabase`、Redis 用 `IConnectionMultiplexer`、Kafka 用 `IProducer` / `IConsumer`。任一处退化成内存集合，这条判据就红。
     ///
     /// Every backend must depend on a **real client type** rather than a `List&lt;T&gt;`: MySQL and SQLite on `DbContext`, Mongo on `IMongoDatabase`, Redis on
     /// `IConnectionMultiplexer`, Kafka on `IProducer` / `IConsumer`. If any one degrades to an in-memory collection, this criterion turns red.
@@ -79,6 +79,8 @@ public class PersistenceNamingTests {
             // PostgreSQL 也必须是真后端**（`DbContext` + Npgsql 提供程序），不是内存集合。
             // PostgreSQL must be a real backend too** (`DbContext` plus the Npgsql provider), not an in-memory collection.
             [Path.Combine(persistence, "PostgreSQL", "PostgreSqlRepository.cs")] = "DbContext",
+            [Path.Combine(persistence, "H2", "H2Repository.cs")] = "DbContext",
+            [Path.Combine(persistence, "DuckDB", "DuckDbRepository.cs")] = "DbContext",
             [Path.Combine(persistence, "MongoDB", "MongoRepository.cs")] = "IMongoDatabase",
             [Path.Combine(persistence, "Redis", "RedisClient.cs")] = "IConnectionMultiplexer",
             [Path.Combine(message, "KafkaProducer.cs")] = "IProducer",

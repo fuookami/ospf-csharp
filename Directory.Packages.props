@@ -12,23 +12,26 @@
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <PackageVersion Include="FluentAssertions" Version="7.0.0" />
     <PackageVersion Include="coverlet.collector" Version="6.0.2" />
-    <PackageVersion Include="Microsoft.Extensions.Logging" Version="9.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
     <!-- Phase 23: persistence + message + expression source-generator -->
     <PackageVersion Include="MongoDB.Driver" Version="3.1.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
     <!--
-      B848：`9.0.0-preview.3.efcore.9.0.0` → `9.0.0`。prerelease 依赖会让打包报 NU5104
-      （"A stable release of a package should not have a prerelease dependency"），
-      而我们的包版本是稳定的 `1.1.2`。EF Core 这边已经是 `9.0.0`，Pomelo 的 `9.0.0` 正好配套。
+      EF Core 10 迁移：Pomelo 最高稳定版 `9.0.0` 只接受 EF Core `[9.0.0, 9.0.999]`，无法与 EF Core 10 共存，
+      因此改用 Oracle 官方 `MySql.EntityFrameworkCore`。它的入口方法是大写 `UseMySQL`，选项类型为
+      `MySQLDbContextOptionsBuilder`（见 `tests/.../MySqlRoundTripIntegrationTest.cs`）。
 
-      B848: `9.0.0-preview.3.efcore.9.0.0` → `9.0.0`. A prerelease dependency makes packing warn NU5104 ("A stable release of a package should not have a prerelease
-      dependency") while our packages are the stable `1.1.2`. EF Core here is already `9.0.0`, which Pomelo's `9.0.0` matches.
+      EF Core 10 migration: Pomelo's highest stable `9.0.0` accepts only EF Core `[9.0.0, 9.0.999]` and cannot coexist with EF Core 10,
+      so the Oracle `MySql.EntityFrameworkCore` package takes its place. Its entry point is the capitalised `UseMySQL` with
+      `MySQLDbContextOptionsBuilder` options (see `tests/.../MySqlRoundTripIntegrationTest.cs`).
     -->
-    <PackageVersion Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
-    <!-- B926：PostgreSQL 与 EF Core 同版本（9.0.0），与 Pomelo 的配套口径一致。 / Same EF Core line as Pomelo. -->
-    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.0" />
+    <PackageVersion Include="MySql.EntityFrameworkCore" Version="10.0.12" />
+    <!-- B926：PostgreSQL 跟随 EF Core 10 线（`10.0.4` 要求 EF Core `[10.0.15, 11.0.0)`）。 / PostgreSQL follows the EF Core 10 line. -->
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <!-- DuckDB 的 EF Core 提供程序；依赖 EF Core `10.0.15` / The DuckDB EF Core provider; requires EF Core `10.0.15`. -->
+    <PackageVersion Include="DuckDB.EFCore" Version="1.0.8" />
     <PackageVersion Include="StackExchange.Redis" Version="2.8.24" />
     <PackageVersion Include="Confluent.Kafka" Version="2.8.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.12.0" />

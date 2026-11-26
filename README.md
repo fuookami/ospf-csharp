@@ -28,7 +28,7 @@ It belongs to the [ospf](https://github.com/fuookami/ospf) family and keeps the 
 | `Fuookami.Ospf.Framework.Bpp3d` | 3D bin packing framework | ✅ Complete |
 | `Fuookami.Ospf.Core.Plugin.Heuristic` | 14 metaheuristic algorithms (GA, PSO, SAA, GWO, etc.) | ✅ Complete |
 | `Fuookami.Ospf.Core.Plugin.Gurobi` | Gurobi solver adapter (native callback support) | ✅ Complete |
-| `Fuookami.Ospf.Framework.Plugin` | Persistence (MongoDB/SQLite/MySQL/Redis), Kafka, Roslyn source generator | ✅ Complete |
+| `Fuookami.Ospf.Framework.Plugin` | Persistence (MongoDB/SQLite/MySQL/PostgreSQL/H2/DuckDB/Redis), Kafka, Roslyn source generator | ✅ Complete |
 | `Fuookami.Ospf.Example` | Core demos (17) + framework demos (9) | ✅ Complete |
 | `Fuookami.Ospf.Benchmark` | BenchmarkDotNet benchmarks (54 benchmarks in 12 classes) | ✅ Complete |
 | `Fuookami.Ospf.Starters.*` | NuGet metapackages (Core, Bpp3d, Csp1d, Framework, GanttScheduling) | ✅ Complete |

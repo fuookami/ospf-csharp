@@ -13,7 +13,7 @@ namespace Fuookami.Ospf.Framework.Plugin.Persistence.MySQL;
 /// <summary>
 /// MySQL EF Core 仓储基类 / MySQL EF Core repository base class.
 ///
-/// 提供基于 EF Core + MySqlConnector (Pomelo) 的通用仓储实现。
+/// 提供基于 EF Core + Oracle MySQL Connector 的通用仓储实现。
 /// Provides a generic repository implementation backed by EF Core with MySQL.
 /// </summary>
 /// <typeparam name="T">实体类型 / Entity type</typeparam>

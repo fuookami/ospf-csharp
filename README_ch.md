@@ -28,7 +28,7 @@ ospf-csharp 是 [ospf](https://github.com/fuookami/ospf) 的 C# / .NET 10 实现
 | `Fuookami.Ospf.Framework.Bpp3d` | 三维装箱框架 | ✅ 完成 |
 | `Fuookami.Ospf.Core.Plugin.Heuristic` | 14 种元启发式算法（GA、PSO、SAA、GWO 等） | ✅ 完成 |
 | `Fuookami.Ospf.Core.Plugin.Gurobi` | Gurobi 求解器适配器（原生回调支持） | ✅ 完成 |
-| `Fuookami.Ospf.Framework.Plugin` | 持久化（MongoDB/SQLite/MySQL/Redis）、Kafka、Roslyn 源生成器 | ✅ 完成 |
+| `Fuookami.Ospf.Framework.Plugin` | 持久化（MongoDB/SQLite/MySQL/PostgreSQL/H2/DuckDB/Redis）、Kafka、Roslyn 源生成器 | ✅ 完成 |
 | `Fuookami.Ospf.Example` | 核心演示（17 个）+ 框架演示（9 个） | ✅ 完成 |
 | `Fuookami.Ospf.Benchmark` | BenchmarkDotNet 基准测试（12 个基准类、54 个基准） | ✅ 完成 |
 | `Fuookami.Ospf.Starters.*` | NuGet 元包（Core、Bpp3d、Csp1d、Framework、GanttScheduling） | ✅ 完成 |

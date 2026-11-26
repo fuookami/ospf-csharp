@@ -112,10 +112,17 @@ public class MySqlRoundTripIntegrationTest
         reason.Length.Should().BeGreaterThan(20, "the reason has to carry the driver's own words, not just a code");
     }
 
-    /// <summary>显式版本，不用 `AutoDetect`：后者在建上下文时就连接，会把"不可达"测成"构造失败的异常"。</summary>
+    /// <summary>Oracle 的 `UseMySQL` 不在建上下文时探测服务器，因此无需显式版本。</summary>
+    /// <remarks>
+    /// 迁移到 EF Core 10 后 Pomelo 不可用，改由 `MySql.EntityFrameworkCore` 提供 `UseMySQL`；它没有
+    /// `ServerVersion` 参数，也就不会在构造上下文时连接。
+    ///
+    /// Pomelo cannot target EF Core 10, so `MySql.EntityFrameworkCore` supplies `UseMySQL`. It has no
+    /// `ServerVersion` argument and therefore does not connect while the context is being constructed.
+    /// </remarks>
     private static RoundTripContext Context(string connectionString) => new(
         new DbContextOptionsBuilder<RoundTripContext>()
-            .UseMySql(connectionString, new MySqlServerVersion(new Version(8, 4, 0)))
+            .UseMySQL(connectionString)
             .Options);
 
     /// <summary>往返用的实体 / The entity used for the round-trip.</summary>
