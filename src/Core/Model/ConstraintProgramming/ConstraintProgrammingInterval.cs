@@ -299,6 +299,9 @@ public sealed record NoOverlap : ConstraintProgrammingConstraint {
         return Results.Ok(new NoOverlap(new ReadOnlyCollection<IntervalVariable>(list)));
     }
 
+    internal NoOverlap WithIntervals(IReadOnlyList<IntervalVariable> intervals) =>
+        new(intervals);
+
     /// <inheritdoc/>
     public override Result<bool, ErrorCode, Error<ErrorCode>> IsSatisfied(
         IReadOnlyDictionary<VariableId, Int64> values) {
@@ -390,6 +393,15 @@ public sealed record Cumulative : ConstraintProgrammingConstraint {
             demands: new ReadOnlyCollection<ConstraintProgrammingExpression>(demandList),
             capacity: capacity));
     }
+
+    internal Cumulative WithContents(
+        IReadOnlyList<IntervalVariable> intervals,
+        IReadOnlyList<ConstraintProgrammingExpression> demands,
+        ConstraintProgrammingExpression capacity) =>
+        new(
+            intervals: intervals,
+            demands: demands,
+            capacity: capacity);
 
     /// <inheritdoc/>
     public override Result<bool, ErrorCode, Error<ErrorCode>> IsSatisfied(

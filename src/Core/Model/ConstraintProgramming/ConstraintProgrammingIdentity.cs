@@ -256,15 +256,16 @@ internal static class ConstraintProgrammingBindingExtensions {
                     minimumLevel: reservoir.MinimumLevel,
                     maximumLevel: reservoir.MaximumLevel),
             NoOverlap noOverlap =>
-                NoOverlap.Create(noOverlap.Intervals.Select(interval =>
-                    interval.BindStableVariableIds(bindings))).Value,
+                noOverlap.WithIntervals(
+                    intervals: noOverlap.Intervals.Select(interval =>
+                        interval.BindStableVariableIds(bindings)).ToList()),
             Cumulative cumulative =>
-                Cumulative.Create(
+                cumulative.WithContents(
                     intervals: cumulative.Intervals.Select(interval =>
-                        interval.BindStableVariableIds(bindings)),
+                        interval.BindStableVariableIds(bindings)).ToList(),
                     demands: cumulative.Demands.Select(demand =>
-                        demand.BindStableVariableIds(bindings)),
-                    capacity: cumulative.Capacity.BindStableVariableIds(bindings)).Value,
+                        demand.BindStableVariableIds(bindings)).ToList(),
+                    capacity: cumulative.Capacity.BindStableVariableIds(bindings)),
             _ => constraint,
         };
     }

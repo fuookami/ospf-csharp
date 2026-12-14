@@ -154,6 +154,107 @@ public class ConstraintProgrammingModelTest {
     }
 
     [Fact]
+    public void RegisteredIntervalsAndSchedulingConstraintsShouldKeepStableBindingInSnapshot() {
+        using var model = new ConstraintProgrammingModel(
+            name: "interval-stable-binding",
+            identityNamespace: "fixture-cp",
+            identitySchemaVersion: "1.0");
+        var startA = new IntVar("stable-interval-a");
+        var startB = new IntVar("stable-interval-b");
+        var startAId = new VariableId("variable:stable-interval-a");
+        var startBId = new VariableId("variable:stable-interval-b");
+        IntegerDomain domain = IntegerDomain.CreateInterval(
+            Int64.Zero,
+            new Int64(5)).Value;
+        model.RegisterVariable(
+            id: startAId,
+            variable: startA,
+            domain: domain,
+            scope: ModelElementScope.Stable,
+            origin: "legacy/interval-a").IsOk.Should().BeTrue();
+        model.RegisterVariable(
+            id: startBId,
+            variable: startB,
+            domain: domain,
+            scope: ModelElementScope.Stable,
+            origin: "legacy/interval-b").IsOk.Should().BeTrue();
+
+        IntervalVariable Interval(
+            string name,
+            IntVar start,
+            string origin) =>
+            IntervalVariable.Create(
+                id: $"interval:{name}",
+                start: ConstraintProgrammingExpression.CreateVariable(start).Value,
+                size: ConstraintProgrammingExpression.CreateConstant(new Int64(2)),
+                end: ConstraintProgrammingExpression.CreateLinear(
+                    terms: new[] {
+                        new ConstraintProgrammingExpression.Term(
+                            variable: start,
+                            coefficient: Int64.One),
+                    },
+                    constant: new Int64(2)).Value,
+                scope: ModelElementScope.Stable,
+                origin: origin).Value;
+
+        IntervalVariable intervalA = Interval("a", startA, "legacy/interval-a");
+        IntervalVariable intervalB = Interval("b", startB, "legacy/interval-b");
+        model.RegisterInterval(intervalA).IsOk.Should().BeTrue();
+        model.RegisterInterval(intervalB).IsOk.Should().BeTrue();
+        model.AddConstraint(
+            constraint: NoOverlap.Create(new[] { intervalA, intervalB }).Value,
+            id: new ConstraintId("constraint:no-overlap")).IsOk.Should().BeTrue();
+        model.AddConstraint(
+            constraint: Cumulative.Create(
+                intervals: new[] { intervalA, intervalB },
+                demands: new[] {
+                    ConstraintProgrammingExpression.CreateVariable(startA).Value,
+                    ConstraintProgrammingExpression.CreateVariable(startB).Value,
+                },
+                capacity: ConstraintProgrammingExpression.CreateVariable(startB).Value).Value,
+            id: new ConstraintId("constraint:cumulative")).IsOk.Should().BeTrue();
+
+        ConstraintProgrammingModelSnapshot snapshot = model.Snapshot().Value;
+
+        snapshot.Intervals.Select(interval => interval.Id).Should().Equal(
+            new IntervalId("interval:a"),
+            new IntervalId("interval:b"));
+        IntervalVariable boundIntervalA = snapshot.Intervals[0];
+        IntervalVariable boundIntervalB = snapshot.Intervals[1];
+        boundIntervalA.Scope.Should().Be(ModelElementScope.Stable);
+        boundIntervalB.Scope.Should().Be(ModelElementScope.Stable);
+        boundIntervalA.Variables.Should().BeEquivalentTo(new[] { startAId });
+        boundIntervalB.Variables.Should().BeEquivalentTo(new[] { startBId });
+        boundIntervalA.IdentityProvenance.Should().Equal(
+            new ModelElementOrigin("legacy-origin", "legacy/interval-a"));
+        boundIntervalB.IdentityProvenance.Should().Equal(
+            new ModelElementOrigin("legacy-origin", "legacy/interval-b"));
+
+        ConstraintProgrammingConstraintSnapshot? noOverlapEntry =
+            snapshot.Constraint(new ConstraintId("constraint:no-overlap"));
+        noOverlapEntry.Should().NotBeNull();
+        NoOverlap boundNoOverlap = noOverlapEntry!.Constraint.Should().BeOfType<NoOverlap>().Subject;
+        boundNoOverlap.Intervals.Select(interval => interval.Id).Should().Equal(
+            new IntervalId("interval:a"),
+            new IntervalId("interval:b"));
+        boundNoOverlap.Intervals[0].Variables.Should().BeEquivalentTo(new[] { startAId });
+        boundNoOverlap.Intervals[1].Variables.Should().BeEquivalentTo(new[] { startBId });
+        boundNoOverlap.Intervals[0].Scope.Should().Be(ModelElementScope.Stable);
+        boundNoOverlap.Intervals[1].Scope.Should().Be(ModelElementScope.Stable);
+
+        ConstraintProgrammingConstraintSnapshot? cumulativeEntry =
+            snapshot.Constraint(new ConstraintId("constraint:cumulative"));
+        cumulativeEntry.Should().NotBeNull();
+        Cumulative boundCumulative = cumulativeEntry!.Constraint.Should().BeOfType<Cumulative>().Subject;
+        boundCumulative.Intervals.Select(interval => interval.Id).Should().Equal(
+            new IntervalId("interval:a"),
+            new IntervalId("interval:b"));
+        boundCumulative.Demands[0].Variables.Should().BeEquivalentTo(new[] { startAId });
+        boundCumulative.Demands[1].Variables.Should().BeEquivalentTo(new[] { startBId });
+        boundCumulative.Capacity.Variables.Should().BeEquivalentTo(new[] { startBId });
+    }
+
+    [Fact]
     public void IntervalValidationShouldRejectUnregisteredReferences() {
         var model = new ConstraintProgrammingModel();
         IntervalVariable interval = IntervalVariable.CreateFixed(

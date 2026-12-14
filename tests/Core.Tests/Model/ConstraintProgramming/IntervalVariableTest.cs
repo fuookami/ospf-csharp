@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using FluentAssertions;
 using Fuookami.Ospf.Core.Model.ConstraintProgramming;
 using Fuookami.Ospf.Core.Solver.Report;
@@ -128,6 +129,30 @@ public class IntervalVariableTest {
 
         noOverlap.Intervals.Should().ContainSingle();
         cumulative.Demands.Should().ContainSingle();
+    }
+
+    [Fact]
+    public void PrivateConstructorTypesShouldNotAllowExternalMutation() {
+        // 私有构造器类型不应提供公开复制/改写入口，复制只能走内部受限映射 /
+        // Types with a private constructor must not offer a public copy or mutation entry;
+        // copying is only available through internal restricted mappings.
+        // 对应 Kotlin 的 @ConsistentCopyVisibility：copy 遵循私有构造器的可见性 /
+        // Counterpart of Kotlin's @ConsistentCopyVisibility: copy follows the private constructor's visibility.
+        Type[] types = {
+            typeof(IntervalVariable),
+            typeof(NoOverlap),
+            typeof(Cumulative),
+        };
+        foreach (Type type in types) {
+            type.GetConstructors().Should().BeEmpty(
+                $"{type.Name} 不应有公开构造器 / {type.Name} must not have a public constructor");
+            foreach (PropertyInfo property in type.GetProperties(
+                         BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly)) {
+                property.SetMethod.Should().BeNull(
+                    $"{type.Name}.{property.Name} 不应有 setter，外部无法绕过工厂校验改写 / " +
+                    $"{type.Name}.{property.Name} must not have a setter; outsiders cannot rewrite it bypassing factory validation");
+            }
+        }
     }
 
     private static IntervalVariable Interval(
