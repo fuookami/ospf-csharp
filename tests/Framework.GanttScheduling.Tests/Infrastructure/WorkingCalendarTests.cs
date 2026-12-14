@@ -6,6 +6,7 @@ using Fuookami.Ospf.Math.Algebra.Number;
 using System;
 using System.Collections.Generic;
 using Xunit;
+using UInt64 = Fuookami.Ospf.Math.Algebra.Number.UInt64;
 
 namespace Fuookami.Ospf.Framework.GanttScheduling.Tests.Infrastructure;
 
@@ -477,5 +478,53 @@ public class WorkingCalendarTests {
 
         // 3 segments: 8-10, 11-14, 15-18
         result.Times.Should().HaveCount(3);
+    }
+
+    // =========================================================================
+    // ProductivityCalendar - accumulated duration without unavailable times
+    // 生产力日历 - 无停机时间时的累计运行时长
+    // =========================================================================
+
+    [Fact]
+    public void ActualTimeFrom_ProductivityCalendar_CarriesAccumulatedDurationWithoutUnavailableTimes() {
+        // 无停机日历 / Calendar without unavailable times
+        DateTimeOffset start = D(2020, 8, 30, 8);
+        TimeRange range = R(start, start.AddHours(4));
+        var timeWindow = new TimeWindow<Flt64>(
+            Window: range,
+            Continues: true,
+            Interval: TimeSpan.FromMinutes(1));
+        var productivity = new Productivity<UInt64, int, int>(
+            timeWindow: range,
+            extractor: material => material,
+            capacities: new Dictionary<int, TimeSpan> {
+                [1] = TimeSpan.FromMinutes(1),
+            });
+        var calendar = new DiscreteProductivityCalendar<Flt64, Productivity<UInt64, int, int>, int, int>(
+            timeWindow: timeWindow,
+            productivity: new[] { productivity });
+        var cleaning = (
+            unit: new DurationRange(TimeSpan.FromMinutes(60), TimeSpan.FromMinutes(70)),
+            breakDuration: TimeSpan.FromMinutes(10));
+
+        // 跨阈值：已运行 50 分钟，工作 10 分钟后插入清洗 / Crossing: after 50 minutes, break after 10 more minutes of work
+        WorkingCalendar<Flt64>.ActualTimeResult crossing = calendar.ActualTimeFrom(
+            material: 1,
+            startTime: start,
+            quantity: new UInt64(40),
+            currentDuration: TimeSpan.FromMinutes(50),
+            breakTime: cleaning);
+        crossing.BreakTimes.Should().Equal(R(start.AddMinutes(10), start.AddMinutes(20)));
+        crossing.Time.End.Should().Be(start.AddMinutes(50));
+
+        // 已超阈值：已运行 65 分钟，立即清洗 / Overdue: already ran 65 minutes, clean immediately
+        WorkingCalendar<Flt64>.ActualTimeResult overdue = calendar.ActualTimeFrom(
+            material: 1,
+            startTime: start,
+            quantity: new UInt64(40),
+            currentDuration: TimeSpan.FromMinutes(65),
+            breakTime: cleaning);
+        overdue.BreakTimes.Should().Equal(R(start, start.AddMinutes(10)));
+        overdue.Time.End.Should().Be(start.AddMinutes(50));
     }
 }

@@ -15,7 +15,8 @@ namespace Fuookami.Ospf.Framework.GanttScheduling.Infrastructure;
 /// <typeparam name="Q">产量类型 / The quantity type.</typeparam>
 /// <typeparam name="T">材料类型 / The material type.</typeparam>
 /// <typeparam name="U">键类型 / The key type.</typeparam>
-public class Productivity<Q, T, U> {
+public class Productivity<Q, T, U>
+    where Q : struct {
     /// <summary>时间窗口 / The time window.</summary>
     public TimeRange TimeWindow { get; }
     /// <summary>键提取器 / The key extractor.</summary>
@@ -74,14 +75,14 @@ public class Productivity<Q, T, U> {
     /// <param name="material">材料 / The material.</param>
     /// <returns>单位产量，若无则为 null / The unit yield, or null if none.</returns>
     public Q? UnitYieldOf(T material) {
-        if (UnitYields.TryGetValue(Extractor(material), out Q? yld)) {
+        if (UnitYields.TryGetValue(Extractor(material), out Q yld)) {
             return yld;
         }
         if (_unitYieldCache.TryGetValue(material, out Q? cached)) {
             return cached;
         }
         (Func<T, bool> condition, Q unitYield) result = ConditionUnitYields.FirstOrDefault(c => c.condition(material));
-        Q? value = result.unitYield;
+        Q? value = result.condition != null ? (Q?)result.unitYield : null;
         _unitYieldCache[material] = value;
         return value;
     }

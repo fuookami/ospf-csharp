@@ -403,6 +403,7 @@ public class WorkingCalendar<V> where V : struct, IRealNumber<V> {
             if (breakTime != null) {
                 TimeRangeExtensions.SplitTimeRanges splitResult = time.Split(
                     unit: breakTime.Value.unit,
+                    currentDuration: currentDuration,
                     maxDuration: maxDuration,
                     breakTime: breakTime.Value.breakDuration);
                 return new ValidTimesResult {

@@ -82,7 +82,7 @@ public class QuantityProductivity<V, T, U>
         }
 
         (Func<T, bool> condition, Quantity<V> unitYield) result = ConditionUnitYields.FirstOrDefault(c => c.condition(material));
-        Quantity<V>? value = result.unitYield;
+        Quantity<V>? value = result.condition != null ? result.unitYield : null;
         _unitYieldCache[material] = value;
         return value;
     }
