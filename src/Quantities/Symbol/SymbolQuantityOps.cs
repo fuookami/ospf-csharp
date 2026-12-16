@@ -31,7 +31,7 @@ public static class SymbolQuantityOps {
             return q;
         }
 
-        if (!q.Unit.Quantity.Equals(unit.Quantity)) {
+        if (!q.Unit.Quantity.Equals(unit.Quantity) || q.Unit.IsPoint != unit.IsPoint) {
             return null;
         }
 
@@ -59,7 +59,7 @@ public static class SymbolQuantityOps {
             return q;
         }
 
-        if (!q.Unit.Quantity.Equals(unit.Quantity)) {
+        if (!q.Unit.Quantity.Equals(unit.Quantity) || q.Unit.IsPoint != unit.IsPoint) {
             return null;
         }
 
@@ -179,9 +179,9 @@ public static class SymbolQuantityOps {
     private static Result<Quantity<P>, ErrorCode, Error<ErrorCode>> ConvertOperandSafe<P>(
         Quantity<P> lhs, Quantity<P> rhs, string operation,
         Func<Quantity<P>, PhysicalUnit, Quantity<P>?> convert) {
-        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity)) {
+        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity) || lhs.Unit.IsPoint != rhs.Unit.IsPoint) {
             return Results.Failed<Quantity<P>>(new Err<ErrorCode>(ErrorCode.IllegalArgument,
-                $"Quantity dimension mismatch for {operation}: expected {lhs.Unit.Quantity.DimensionSymbol()}, got {rhs.Unit.Quantity.DimensionSymbol()}"));
+                $"Quantity dimension or point/difference role mismatch for {operation}."));
         }
 
         if (lhs.Unit == rhs.Unit) {

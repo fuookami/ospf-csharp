@@ -21,8 +21,11 @@ public static class QuantityComparison {
     /// 判断两个物理量是否相等 / Check if two quantities are equal.
     /// 同单位比较值；同量纲异单位转换后比较；异量纲返回 false。
     /// </summary>
+    /// <param name="lhs">左侧物理量 / Left quantity.</param>
+    /// <param name="rhs">右侧物理量 / Right quantity.</param>
+    /// <returns>两个量相等时为 true；量纲或点/差角色不匹配时为 false / True if equal; false for different dimensions or point/difference roles.</returns>
     public static bool AreEqual<V>(this Quantity<V> lhs, Quantity<V> rhs) {
-        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity)) {
+        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity) || lhs.Unit.IsPoint != rhs.Unit.IsPoint) {
             return false;
         }
 
@@ -34,6 +37,15 @@ public static class QuantityComparison {
         int? affineResult = TryAffineCompare(lhs, rhs);
         if (affineResult.HasValue) {
             return affineResult.Value == 0;
+        }
+
+        if (ExactQuantityMath.TryCompareInteger(
+            lhs: lhs.Value,
+            lhsUnit: lhs.Unit,
+            rhs: rhs.Value,
+            rhsUnit: rhs.Unit,
+            result: out int integerCompare)) {
+            return integerCompare == 0;
         }
 
         // Standard conversion comparison
@@ -48,14 +60,20 @@ public static class QuantityComparison {
     /// <summary>
     /// 判断两个物理量是否不相等 / Check if two quantities are not equal.
     /// </summary>
+    /// <param name="lhs">左侧物理量 / Left quantity.</param>
+    /// <param name="rhs">右侧物理量 / Right quantity.</param>
+    /// <returns>两个量不相等时为 true / True if the quantities are not equal.</returns>
     public static bool AreNotEqual<V>(this Quantity<V> lhs, Quantity<V> rhs) => !lhs.AreEqual(rhs);
 
     /// <summary>
     /// 比较两个物理量的部分序关系 / Compare partial order of two quantities.
     /// 返回 Order.Less、Order.Equal、Order.Greater 或 null（无法比较）。
     /// </summary>
+    /// <param name="lhs">左侧物理量 / Left quantity.</param>
+    /// <param name="rhs">右侧物理量 / Right quantity.</param>
+    /// <returns>序关系；量纲、点/差角色不匹配或换算失败时为 null / Order relation, or null for mismatched dimensions, roles or failed conversion.</returns>
     public static Order? PartialCompare<V>(this Quantity<V> lhs, Quantity<V> rhs) {
-        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity)) {
+        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity) || lhs.Unit.IsPoint != rhs.Unit.IsPoint) {
             return null;
         }
 
@@ -69,6 +87,19 @@ public static class QuantityComparison {
             return OrderHelpers.OrderOf(affineResult.Value);
         }
 
+        if (!ExactQuantityMath.TryCompareInteger(
+            lhs: lhs.Value,
+            lhsUnit: lhs.Unit,
+            rhs: rhs.Value,
+            rhsUnit: rhs.Unit,
+            result: out int integerCompare)) {
+            return PartialCompareByConversion(lhs, rhs);
+        }
+
+        return OrderHelpers.OrderOf(integerCompare);
+    }
+
+    private static Order? PartialCompareByConversion<V>(Quantity<V> lhs, Quantity<V> rhs) {
         // Standard conversion comparison
         Result<Quantity<V>, ErrorCode, Error<ErrorCode>> converted = rhs.To(lhs.Unit);
         if (converted.IsFailed) {
@@ -82,6 +113,9 @@ public static class QuantityComparison {
     /// 判断是否小于 / Check if less than.
     /// 返回 null 表示无法比较（量纲不匹配或单位转换失败）。
     /// </summary>
+    /// <param name="lhs">左侧物理量 / Left quantity.</param>
+    /// <param name="rhs">右侧物理量 / Right quantity.</param>
+    /// <returns>小于时为 true，大于或相等时为 false，无法比较时为 null / True when less, false when greater or equal, or null when incomparable.</returns>
     public static bool? LessThan<V>(this Quantity<V> lhs, Quantity<V> rhs) {
         Order? order = lhs.PartialCompare(rhs);
         return order is Order.Less ? true : order is null ? null : false;
@@ -90,6 +124,9 @@ public static class QuantityComparison {
     /// <summary>
     /// 判断是否小于等于 / Check if less than or equal.
     /// </summary>
+    /// <param name="lhs">左侧物理量 / Left quantity.</param>
+    /// <param name="rhs">右侧物理量 / Right quantity.</param>
+    /// <returns>小于或相等时为 true，大于时为 false，无法比较时为 null / True when less or equal, false when greater, or null when incomparable.</returns>
     public static bool? LessThanOrEqual<V>(this Quantity<V> lhs, Quantity<V> rhs) {
         Order? order = lhs.PartialCompare(rhs);
         return order is null ? null : order is Order.Less or Order.Equal;
@@ -98,6 +135,9 @@ public static class QuantityComparison {
     /// <summary>
     /// 判断是否大于 / Check if greater than.
     /// </summary>
+    /// <param name="lhs">左侧物理量 / Left quantity.</param>
+    /// <param name="rhs">右侧物理量 / Right quantity.</param>
+    /// <returns>大于时为 true，小于或相等时为 false，无法比较时为 null / True when greater, false when less or equal, or null when incomparable.</returns>
     public static bool? GreaterThan<V>(this Quantity<V> lhs, Quantity<V> rhs) {
         Order? order = lhs.PartialCompare(rhs);
         return order is Order.Greater ? true : order is null ? null : false;
@@ -106,6 +146,9 @@ public static class QuantityComparison {
     /// <summary>
     /// 判断是否大于等于 / Check if greater than or equal.
     /// </summary>
+    /// <param name="lhs">左侧物理量 / Left quantity.</param>
+    /// <param name="rhs">右侧物理量 / Right quantity.</param>
+    /// <returns>大于或相等时为 true，小于时为 false，无法比较时为 null / True when greater or equal, false when less, or null when incomparable.</returns>
     public static bool? GreaterThanOrEqual<V>(this Quantity<V> lhs, Quantity<V> rhs) {
         Order? order = lhs.PartialCompare(rhs);
         return order is null ? null : order is Order.Greater or Order.Equal;
@@ -113,16 +156,18 @@ public static class QuantityComparison {
 
     // ---- Private helpers ----
 
-    /// <summary>仿射感知比较 / Affine-aware comparison.</summary>
+    /// <summary>
+    /// 温度点感知比较 / Point-aware comparison.
+    /// 点单位（含线性的开尔文、兰氏）统一换算到标准单位后按容差比较。
+    /// Point units, including the linear Kelvin and Rankine, compare on their standard values within a tolerance.
+    /// </summary>
     private static int? TryAffineCompare<V>(Quantity<V> lhs, Quantity<V> rhs) {
-        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity)) {
+        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity) || lhs.Unit.IsPoint != rhs.Unit.IsPoint) {
             return null;
         }
 
-        bool lhsAffine = lhs.Unit.IsAffine;
-        bool rhsAffine = rhs.Unit.IsAffine;
-        if (!lhsAffine && !rhsAffine) {
-            return null; // Not affine, use standard path
+        if (!lhs.Unit.IsPoint && !rhs.Unit.IsPoint) {
+            return null; // Both differences, use the standard path
         }
 
         // Both affine or one affine: convert both to standard unit and compare
@@ -138,39 +183,49 @@ public static class QuantityComparison {
     }
 
     private static int? TryAffineCompareFlt64(Flt64 lhsValue, PhysicalUnit lhsUnit, Flt64 rhsValue, PhysicalUnit rhsUnit) {
-        Flt64? lhsStandard = ConvertToStandardValueFlt64(lhsValue, lhsUnit);
-        Flt64? rhsStandard = ConvertToStandardValueFlt64(rhsValue, rhsUnit);
-        if (lhsStandard == null || rhsStandard == null) {
+        try {
+            Flt64? lhsStandard = ConvertToStandardValueFlt64(lhsValue, lhsUnit);
+            Flt64? rhsStandard = ConvertToStandardValueFlt64(rhsValue, rhsUnit);
+            if (lhsStandard == null || rhsStandard == null) {
+                return null;
+            }
+
+            Flt64 diff = lhsStandard.Value - rhsStandard.Value;
+            Flt64 tolerance = new(1e-10);
+
+            // Use CompareTo to avoid direct Value access
+            if (diff.CompareTo(-tolerance) >= 0 && diff.CompareTo(tolerance) <= 0) {
+                return 0; // Equal within tolerance
+            }
+
+            return diff.CompareTo(new Flt64(0)) < 0 ? -1 : 1;
+        }
+        catch (Exception) {
             return null;
         }
-
-        Flt64 diff = lhsStandard.Value - rhsStandard.Value;
-        Flt64 tolerance = new(1e-10);
-
-        // Use CompareTo to avoid direct Value access
-        if (diff.CompareTo(-tolerance) >= 0 && diff.CompareTo(tolerance) <= 0) {
-            return 0; // Equal within tolerance
-        }
-
-        return diff.CompareTo(new Flt64(0)) < 0 ? -1 : 1;
     }
 
     private static int? TryAffineCompareFltX(FltX lhsValue, PhysicalUnit lhsUnit, FltX rhsValue, PhysicalUnit rhsUnit) {
-        FltX? lhsStandard = ConvertToStandardValueFltX(lhsValue, lhsUnit);
-        FltX? rhsStandard = ConvertToStandardValueFltX(rhsValue, rhsUnit);
-        if (lhsStandard == null || rhsStandard == null) {
+        try {
+            FltX? lhsStandard = ConvertToStandardValueFltX(lhsValue, lhsUnit);
+            FltX? rhsStandard = ConvertToStandardValueFltX(rhsValue, rhsUnit);
+            if (lhsStandard == null || rhsStandard == null) {
+                return null;
+            }
+
+            FltX diff = lhsStandard.Value - rhsStandard.Value;
+            FltX absDiff = diff.Abs();
+            FltX tolerance = new("1e-12");
+
+            if (absDiff.CompareTo(tolerance) <= 0) {
+                return 0; // Equal within tolerance
+            }
+
+            return diff.CompareTo(new FltX(0)) < 0 ? -1 : 1;
+        }
+        catch (Exception) {
             return null;
         }
-
-        FltX diff = lhsStandard.Value - rhsStandard.Value;
-        FltX absDiff = diff.Abs();
-        FltX tolerance = new("1e-12");
-
-        if (absDiff.CompareTo(tolerance) <= 0) {
-            return 0; // Equal within tolerance
-        }
-
-        return diff.CompareTo(new FltX(0)) < 0 ? -1 : 1;
     }
 
     private static Flt64? ConvertToStandardValueFlt64(Flt64 value, PhysicalUnit unit) {

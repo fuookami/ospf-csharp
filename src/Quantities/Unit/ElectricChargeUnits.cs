@@ -16,7 +16,9 @@ public static class ElectricChargeUnits {
     /// <summary>微库 / Microcoulomb.</summary>
     public static readonly PhysicalUnit Microcoulomb = new DerivedUnit(Coulomb.ScaleMultiply(Scale.Micro), "microcoulomb", "uC");
     /// <summary>安时 / Ampere-hour (1 Ah = 3600 C).</summary>
-    public static readonly PhysicalUnit AmpereHour = new DerivedUnit(Coulomb.ScaleMultiply(Scale.Invoke(3600)), "ampere-hour", "Ah");
+    public static readonly PhysicalUnit AmpereHour = UnitTagMetadata.With(
+        unit: new DerivedUnit(Coulomb.ScaleMultiply(Scale.Invoke(3600)), "ampere-hour", "Ah"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric));
 
     // 以下 6 个按补齐。
     //
@@ -48,20 +50,23 @@ public static class ElectricChargeUnits {
         new DerivedUnit(Coulomb.ScaleMultiply(Scale.Invoke(1)), "ampere-second", "A*s");
 
     /// <summary>毫安时（1 mAh = 3.6 C）/ Milliampere-hour.</summary>
-    public static readonly PhysicalUnit MilliampereHour =
-        new DerivedUnit(Coulomb.ScaleMultiply(Scale.Invoke(3.6)), "milliampere-hour", "mAh");
+    public static readonly PhysicalUnit MilliampereHour = UnitTagMetadata.With(
+        unit: new DerivedUnit(Coulomb.ScaleMultiply(Scale.Invoke(3.6)), "milliampere-hour", "mAh"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric));
     /// <summary>微安时（1 uAh = 0.0036 C）/ Microampere-hour.</summary>
-    public static readonly PhysicalUnit MicroampereHour =
-        new DerivedUnit(Coulomb.ScaleMultiply(Scale.Invoke(0.0036)), "microampere-hour", "uAh");
+    public static readonly PhysicalUnit MicroampereHour = UnitTagMetadata.With(
+        unit: new DerivedUnit(Coulomb.ScaleMultiply(Scale.Invoke(0.0036)), "microampere-hour", "uAh"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric));
     /// <summary>千安时（1 kAh = 3.6e6 C）/ Kiloampere-hour.</summary>
-    public static readonly PhysicalUnit KiloampereHour =
-        new DerivedUnit(Coulomb.ScaleMultiply(Scale.Invoke(3600000)), "kiloampere-hour", "kAh");
+    public static readonly PhysicalUnit KiloampereHour = UnitTagMetadata.With(
+        unit: new DerivedUnit(Coulomb.ScaleMultiply(Scale.Invoke(3600000)), "kiloampere-hour", "kAh"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric));
 
-    private sealed class DerivedUnit : PhysicalUnit {
+    private sealed class DerivedUnit : DerivedPhysicalUnit {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol) { _inner = inner; _name = name; _symbol = symbol; }
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner) { _inner = inner; _name = name; _symbol = symbol; }
         public override string Name => _name;
         public override string Symbol => _symbol;
         public override DerivedQuantity Quantity => _inner.Quantity;

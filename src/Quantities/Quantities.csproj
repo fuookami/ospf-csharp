@@ -2,7 +2,12 @@
   <PropertyGroup>
     <RootNamespace>Fuookami.Ospf.Quantities</RootNamespace>
     <AssemblyName>Fuookami.Ospf.Quantities</AssemblyName>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="README_ch.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Fuookami.Ospf.Quantities.Tests" />
   </ItemGroup>

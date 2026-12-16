@@ -43,20 +43,41 @@ public static class InformationUnits {
     public static readonly PhysicalUnit Bit = SIBaseUnits.Bit;
 
     /// <summary>千比特（10³）/ Kilobit.</summary>
-    public static readonly PhysicalUnit Kilobit = new DerivedUnit(Bit.ScaleMultiply(Scale.Kilo), "kilobit", "kbit");
+    public static readonly PhysicalUnit Kilobit = UnitTagMetadata.With(
+        unit: new DerivedUnit(Bit.ScaleMultiply(Scale.Kilo), "kilobit", "kbit"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology, UnitDomains.Telecommunications));
     /// <summary>兆比特（10⁶）/ Megabit.</summary>
-    public static readonly PhysicalUnit Megabit = new DerivedUnit(Bit.ScaleMultiply(Scale.Mega), "megabit", "Mbit");
+    public static readonly PhysicalUnit Megabit = UnitTagMetadata.With(
+        unit: new DerivedUnit(Bit.ScaleMultiply(Scale.Mega), "megabit", "Mbit"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology, UnitDomains.Telecommunications));
     /// <summary>吉比特（10⁹）/ Gigabit.</summary>
-    public static readonly PhysicalUnit Gigabit = new DerivedUnit(Bit.ScaleMultiply(Scale.Giga), "gigabit", "Gbit");
+    public static readonly PhysicalUnit Gigabit = UnitTagMetadata.With(
+        unit: new DerivedUnit(Bit.ScaleMultiply(Scale.Giga), "gigabit", "Gbit"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology, UnitDomains.Telecommunications));
     /// <summary>太比特（10¹²）/ Terabit.</summary>
-    public static readonly PhysicalUnit Terabit = new DerivedUnit(Bit.ScaleMultiply(Scale.Tera), "terabit", "Tbit");
+    public static readonly PhysicalUnit Terabit = UnitTagMetadata.With(
+        unit: new DerivedUnit(Bit.ScaleMultiply(Scale.Tera), "terabit", "Tbit"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology, UnitDomains.Telecommunications));
     /// <summary>拍比特（10¹⁵）/ Petabit.</summary>
-    public static readonly PhysicalUnit Petabit = new DerivedUnit(Bit.ScaleMultiply(Scale.Peta), "petabit", "Pbit");
+    public static readonly PhysicalUnit Petabit = UnitTagMetadata.With(
+        unit: new DerivedUnit(Bit.ScaleMultiply(Scale.Peta), "petabit", "Pbit"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology, UnitDomains.Telecommunications));
     /// <summary>艾比特（10¹⁸）/ Exabit.</summary>
-    public static readonly PhysicalUnit Exabit = new DerivedUnit(Bit.ScaleMultiply(Scale.Exa), "exabit", "Ebit");
+    public static readonly PhysicalUnit Exabit = UnitTagMetadata.With(
+        unit: new DerivedUnit(Bit.ScaleMultiply(Scale.Exa), "exabit", "Ebit"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology, UnitDomains.Telecommunications));
 
     /// <summary>字节（8 bit）/ Byte.</summary>
-    public static readonly PhysicalUnit Byte = new DerivedUnit(Bit.ScaleMultiply(Scale.Invoke(8)), "byte", "B");
+    public static readonly PhysicalUnit Byte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Bit.ScaleMultiply(Scale.Invoke(8)), "byte", "B"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
 
     /// <summary>**千字节（1000 字节，不是 1024）** / Kilobyte, one thousand bytes.</summary>
     /// <remarks>
@@ -66,36 +87,62 @@ public static class InformationUnits {
     /// **One thousand, not 1024.** **1024 is `Kibibyte`.**
     /// **This repo used to say 1024 here while the symbol said `KB`** — **symbol and magnitude disagreed, invisibly.**
     /// </remarks>
-    public static readonly PhysicalUnit Kilobyte = new DerivedUnit(Byte.ScaleMultiply(Scale.Kilo), "kilobyte", "KB");
+    public static readonly PhysicalUnit Kilobyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Kilo), "kilobyte", "KB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
     /// <summary>兆字节（10⁶）/ Megabyte.</summary>
-    public static readonly PhysicalUnit Megabyte = new DerivedUnit(Byte.ScaleMultiply(Scale.Mega), "megabyte", "MB");
+    public static readonly PhysicalUnit Megabyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Mega), "megabyte", "MB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
     /// <summary>吉字节（10⁹）/ Gigabyte.</summary>
-    public static readonly PhysicalUnit Gigabyte = new DerivedUnit(Byte.ScaleMultiply(Scale.Giga), "gigabyte", "GB");
+    public static readonly PhysicalUnit Gigabyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Giga), "gigabyte", "GB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
     /// <summary>太字节（10¹²）/ Terabyte.</summary>
-    public static readonly PhysicalUnit Terabyte = new DerivedUnit(Byte.ScaleMultiply(Scale.Tera), "terabyte", "TB");
+    public static readonly PhysicalUnit Terabyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Tera), "terabyte", "TB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
     /// <summary>拍字节（10¹⁵）/ Petabyte.</summary>
-    public static readonly PhysicalUnit Petabyte = new DerivedUnit(Byte.ScaleMultiply(Scale.Peta), "petabyte", "PB");
+    public static readonly PhysicalUnit Petabyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Peta), "petabyte", "PB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
     /// <summary>艾字节（10¹⁸）/ Exabyte.</summary>
-    public static readonly PhysicalUnit Exabyte = new DerivedUnit(Byte.ScaleMultiply(Scale.Exa), "exabyte", "EB");
+    public static readonly PhysicalUnit Exabyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Exa), "exabyte", "EB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
 
     /// <summary>**基比字节（1024 字节）** / Kibibyte, 1024 bytes.</summary>
-    public static readonly PhysicalUnit Kibibyte =
-        new DerivedUnit(Byte.ScaleMultiply(Scale.Invoke(1024)), "kibibyte", "KiB");
+    public static readonly PhysicalUnit Kibibyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Invoke(1024)), "kibibyte", "KiB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
     /// <summary>**兆比字节（1024²）** / Mebibyte.</summary>
-    public static readonly PhysicalUnit Mebibyte =
-        new DerivedUnit(Byte.ScaleMultiply(Scale.Invoke(1048576)), "mebibyte", "MiB");
+    public static readonly PhysicalUnit Mebibyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Invoke(1048576)), "mebibyte", "MiB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
     /// <summary>**吉比字节（1024³）** / Gibibyte.</summary>
-    public static readonly PhysicalUnit Gibibyte =
-        new DerivedUnit(Byte.ScaleMultiply(Scale.Invoke(1073741824)), "gibibyte", "GiB");
+    public static readonly PhysicalUnit Gibibyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Invoke(1073741824)), "gibibyte", "GiB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
     /// <summary>**太比字节（1024⁴）** / Tebibyte.</summary>
-    public static readonly PhysicalUnit Tebibyte =
-        new DerivedUnit(Byte.ScaleMultiply(Scale.Invoke(1099511627776)), "tebibyte", "TiB");
+    public static readonly PhysicalUnit Tebibyte = UnitTagMetadata.With(
+        unit: new DerivedUnit(Byte.ScaleMultiply(Scale.Invoke(1099511627776)), "tebibyte", "TiB"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.IEC),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Computing, UnitDomains.InformationTechnology));
 
-    private sealed class DerivedUnit : PhysicalUnit {
+    private sealed class DerivedUnit : DerivedPhysicalUnit {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol) { _inner = inner; _name = name; _symbol = symbol; }
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner) { _inner = inner; _name = name; _symbol = symbol; }
         public override string Name => _name;
         public override string Symbol => _symbol;
         public override DerivedQuantity Quantity => _inner.Quantity;

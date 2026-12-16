@@ -31,16 +31,18 @@ public static class WavenumberUnits
     /// **A wavenumber is "how many waves per metre", the reciprocal of wavelength** — **so it is `1/m`, not `m`.**
     /// **Use it as a length and every number inverts, with nothing in the type system to stop you.**
     /// </remarks>
-    public static readonly PhysicalUnit ReciprocalMeter = new DerivedUnit(
-        SIBaseUnits.Meter.ScaleDivide(Scale.Invoke(1.0)), "reciprocal meter", "m-1");
+    public static readonly PhysicalUnit ReciprocalMeter = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            SIBaseUnits.Meter.ScaleDivide(Scale.Invoke(1.0)), "reciprocal meter", "m-1"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Optics, UnitDomains.Chemistry));
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

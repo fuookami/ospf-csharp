@@ -32,12 +32,17 @@ public static class AccelerationUnits
         SpeedUnits.KilometersPerSecond.Divide(SIBaseUnits.Second), "kilometers per second squared", "km/s2");
 
     /// <summary>英寸每二次方秒 / Inches per second squared.</summary>
-    public static readonly PhysicalUnit InchesPerSecondSquared = new DerivedUnit(
-        SpeedUnits.InchesPerSecond.Divide(SIBaseUnits.Second), "inches per second squared", "in/s2");
+    public static readonly PhysicalUnit InchesPerSecondSquared = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            SpeedUnits.InchesPerSecond.Divide(SIBaseUnits.Second), "inches per second squared", "in/s2"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Imperial, UnitAffiliations.USCustomary));
 
     /// <summary>英尺每二次方秒 / Feet per second squared.</summary>
-    public static readonly PhysicalUnit FeetPerSecondSquared = new DerivedUnit(
-        SpeedUnits.FeetPerSecond.Divide(SIBaseUnits.Second), "feet per second squared", "ft/s2");
+    public static readonly PhysicalUnit FeetPerSecondSquared = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            SpeedUnits.FeetPerSecond.Divide(SIBaseUnits.Second), "feet per second squared", "ft/s2"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Imperial, UnitAffiliations.USCustomary, UnitAffiliations.FPS),
+        applicableDomains: UnitTagSets.Create(UnitDomains.MechanicalEngineering));
 
     /// <summary>**标准重力加速度 9.80665 m/s²** / Standard gravity, 9.80665 m/s².</summary>
     /// <remarks>
@@ -49,17 +54,19 @@ public static class AccelerationUnits
     /// **Writing 9.8 or 9.81 makes a "1 g load" off by a few thousandths**,
     /// **and in aviation and structural work a few thousandths is the difference between passing and failing.**
     /// </remarks>
-    public static readonly PhysicalUnit StandardGravity = new DerivedUnit(
-        SpeedUnits.MetersPerSecond.Divide(SIBaseUnits.Second).ScaleMultiply(Scale.Invoke(9.80665)),
-        "standard gravity", "g0");
+    public static readonly PhysicalUnit StandardGravity = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            SpeedUnits.MetersPerSecond.Divide(SIBaseUnits.Second).ScaleMultiply(Scale.Invoke(9.80665)),
+            "standard gravity", "g0"),
+        affiliations: UnitTagSets.EmptyAffiliations);
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

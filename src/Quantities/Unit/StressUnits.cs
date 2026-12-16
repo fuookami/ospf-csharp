@@ -29,8 +29,10 @@ public static class StressUnits
         ForceUnits.Newton.Divide(AreaUnits.SquareMeter), "pascal", "Pa");
 
     /// <summary>千帕（应力）/ Kilopascal, as a stress.</summary>
-    public static readonly PhysicalUnit KilopascalStress = new DerivedUnit(
-        ForceUnits.Newton.Divide(AreaUnits.SquareMeter).ScaleMultiply(Scale.Kilo), "kilopascal", "kPa");
+    public static readonly PhysicalUnit KilopascalStress = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            ForceUnits.Newton.Divide(AreaUnits.SquareMeter).ScaleMultiply(Scale.Kilo), "kilopascal", "kPa"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.MechanicalEngineering));
 
     /// <summary>兆帕（应力）/ Megapascal, as a stress.</summary>
     /// <remarks>
@@ -39,8 +41,10 @@ public static class StressUnits
     /// **MPa is the usual stress unit in steelwork and pressure vessels** — **same number as megapascal pressure,
     /// different meaning.**
     /// </remarks>
-    public static readonly PhysicalUnit MegapascalStress = new DerivedUnit(
-        ForceUnits.Newton.Divide(AreaUnits.SquareMeter).ScaleMultiply(Scale.Mega), "megapascal", "MPa");
+    public static readonly PhysicalUnit MegapascalStress = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            ForceUnits.Newton.Divide(AreaUnits.SquareMeter).ScaleMultiply(Scale.Mega), "megapascal", "MPa"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.CivilEngineering, UnitDomains.MechanicalEngineering, UnitDomains.Construction));
 
     /// <summary>**磅力每平方英寸** / Pounds force per square inch.</summary>
     /// <remarks>
@@ -48,12 +52,14 @@ public static class StressUnits
     ///
     /// **psi is the customary imperial unit for both pressure and stress**, **and `PoundForce` is 4.4482216152605 N, not 1 N.**
     /// </remarks>
-    public static readonly PhysicalUnit PoundForcePerSquareInch = new DerivedUnit(
-        ForceUnits.PoundForce.Divide(AreaUnits.SquareInch), "pounds per square inch", "psi");
+    public static readonly PhysicalUnit PoundForcePerSquareInch = UnitTagMetadata.With(
+        unit: new DerivedUnit(ForceUnits.PoundForce.Divide(AreaUnits.SquareInch), "pounds per square inch", "psi"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.MechanicalEngineering));
 
     /// <summary>磅力每平方英尺 / Pounds force per square foot.</summary>
-    public static readonly PhysicalUnit PoundForcePerSquareFoot = new DerivedUnit(
-        ForceUnits.PoundForce.Divide(AreaUnits.SquareFoot), "pounds per square foot", "psf");
+    public static readonly PhysicalUnit PoundForcePerSquareFoot = UnitTagMetadata.With(
+        unit: new DerivedUnit(ForceUnits.PoundForce.Divide(AreaUnits.SquareFoot), "pounds per square foot", "psf"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.CivilEngineering, UnitDomains.Construction));
 
     /// <summary>千克力每平方厘米 / Kilogram force per square centimetre.</summary>
     /// <remarks>
@@ -63,20 +69,26 @@ public static class StressUnits
     /// **kgf/cm² is common on older engineering drawings**, **1 kgf/cm² ≈ 98.0665 kPa** —
     /// **it is often called "one atmosphere of gauge" colloquially, and it differs from 1 bar (100 kPa) by 2%.**
     /// </remarks>
-    public static readonly PhysicalUnit KilogramForcePerSquareCentimeter = new DerivedUnit(
-        ForceUnits.KilogramForce.Divide(AreaUnits.SquareCentimeter), "kilogram force per square centimeter", "kgf/cm2");
+    public static readonly PhysicalUnit KilogramForcePerSquareCentimeter = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            ForceUnits.KilogramForce.Divide(AreaUnits.SquareCentimeter), "kilogram force per square centimeter", "kgf/cm2"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.Traditional),
+        applicableDomains: UnitTagSets.Create(UnitDomains.MechanicalEngineering));
 
     /// <summary>千克力每平方米 / Kilogram force per square metre.</summary>
-    public static readonly PhysicalUnit KilogramForcePerSquareMeter = new DerivedUnit(
-        ForceUnits.KilogramForce.Divide(AreaUnits.SquareMeter), "kilogram force per square meter", "kgf/m2");
+    public static readonly PhysicalUnit KilogramForcePerSquareMeter = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            ForceUnits.KilogramForce.Divide(AreaUnits.SquareMeter), "kilogram force per square meter", "kgf/m2"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.Traditional),
+        applicableDomains: UnitTagSets.Create(UnitDomains.MechanicalEngineering));
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

@@ -24,8 +24,9 @@ namespace Fuookami.Ospf.Quantities.Unit;
 public static class CatalyticActivityUnits
 {
     /// <summary>开特 / Katal (mol/s).</summary>
-    public static readonly PhysicalUnit Katal = new DerivedUnit(
-        SIBaseUnits.Mole.Divide(SIBaseUnits.Second), "katal", "kat");
+    public static readonly PhysicalUnit Katal = UnitTagMetadata.With(
+        unit: new DerivedUnit(SIBaseUnits.Mole.Divide(SIBaseUnits.Second), "katal", "kat"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Chemistry, UnitDomains.Medicine));
 
     /// <summary>毫开特 / Millikatal.</summary>
     public static readonly PhysicalUnit Millikatal = new DerivedUnit(
@@ -45,16 +46,19 @@ public static class CatalyticActivityUnits
     /// **The number is not simply "one sixty-millionth"**: **it is the product of two separate conversions (micro and minute)**,
     /// **so it is neither a decimal multiple nor any single `Scale` prefix.**
     /// </remarks>
-    public static readonly PhysicalUnit EnzymeUnit = new DerivedUnit(
-        SIBaseUnits.Mole.Divide(SIBaseUnits.Second).ScaleDivide(Scale.Invoke(60000000.0)), "enzyme unit", "U");
+    public static readonly PhysicalUnit EnzymeUnit = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            SIBaseUnits.Mole.Divide(SIBaseUnits.Second).ScaleDivide(Scale.Invoke(60000000.0)), "enzyme unit", "U"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Traditional),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Chemistry, UnitDomains.Medicine));
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

@@ -27,16 +27,19 @@ public static class AngularAccelerationUnits
         AngularVelocityUnits.RadianPerSecond.Divide(SIBaseUnits.Second), "radians per second squared", "rad/s2");
 
     /// <summary>度每二次方秒 / Degrees per second squared.</summary>
-    public static readonly PhysicalUnit DegreePerSecondSquared = new DerivedUnit(
-        AngularVelocityUnits.DegreePerSecond.Divide(SIBaseUnits.Second), "degrees per second squared", "deg/s2");
+    public static readonly PhysicalUnit DegreePerSecondSquared = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            AngularVelocityUnits.DegreePerSecond.Divide(SIBaseUnits.Second), "degrees per second squared", "deg/s2"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.SICompatible),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Navigation, UnitDomains.MechanicalEngineering));
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

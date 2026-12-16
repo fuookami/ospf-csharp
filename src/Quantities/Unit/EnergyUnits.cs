@@ -13,17 +13,29 @@ public static class EnergyUnits {
         ForceUnits.Newton.Multiply(SIBaseUnits.Meter),
         "joule", "J");
     /// <summary>千焦 / Kilojoule.</summary>
-    public static readonly PhysicalUnit Kilojoule = new DerivedUnit(Joule.ScaleMultiply(Scale.Kilo), "kilojoule", "kJ");
+    public static readonly PhysicalUnit Kilojoule = UnitTagMetadata.With(
+        unit: new DerivedUnit(Joule.ScaleMultiply(Scale.Kilo), "kilojoule", "kJ"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.SI, UnitAffiliations.MKS, UnitAffiliations.MTS));
     /// <summary>兆焦 / Megajoule.</summary>
     public static readonly PhysicalUnit Megajoule = new DerivedUnit(Joule.ScaleMultiply(Scale.Mega), "megajoule", "MJ");
     /// <summary>卡路里 / Calorie (1 cal = 4.184 J).</summary>
-    public static readonly PhysicalUnit Calorie = new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(4.184)), "calorie", "cal");
+    public static readonly PhysicalUnit Calorie = UnitTagMetadata.With(
+        unit: new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(4.184)), "calorie", "cal"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Traditional),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Thermodynamics));
     /// <summary>千卡 / Kilocalorie.</summary>
-    public static readonly PhysicalUnit Kilocalorie = new DerivedUnit(Calorie.ScaleMultiply(Scale.Kilo), "kilocalorie", "kcal");
+    public static readonly PhysicalUnit Kilocalorie = UnitTagMetadata.With(
+        unit: new DerivedUnit(Calorie.ScaleMultiply(Scale.Kilo), "kilocalorie", "kcal"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Thermodynamics, UnitDomains.Nutrition, UnitDomains.FoodIndustry));
     /// <summary>千瓦时 / Kilowatt-hour (1 kWh = 3.6e6 J).</summary>
-    public static readonly PhysicalUnit KilowattHour = new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(3600000)), "kilowatt-hour", "kWh");
+    public static readonly PhysicalUnit KilowattHour = UnitTagMetadata.With(
+        unit: new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(3600000)), "kilowatt-hour", "kWh"),
+        affiliations: UnitTagSets.EmptyAffiliations,
+        applicableDomains: UnitTagSets.Create(UnitDomains.Energy));
     /// <summary>电子伏 / Electronvolt (1 eV = 1.602176634e-19 J).</summary>
-    public static readonly PhysicalUnit Electronvolt = new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(1.602176634e-19)), "electronvolt", "eV");
+    public static readonly PhysicalUnit Electronvolt = UnitTagMetadata.With(
+        unit: new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(1.602176634e-19)), "electronvolt", "eV"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.SICompatible));
 
     // 以下 10 个按补齐。
     //
@@ -44,7 +56,9 @@ public static class EnergyUnits {
     /// <summary>吉焦（10⁹）/ Gigajoule.</summary>
     public static readonly PhysicalUnit Gigajoule = new DerivedUnit(Joule.ScaleMultiply(Scale.Giga), "gigajoule", "GJ");
     /// <summary>**尔格（1e-7 J）** / Erg.</summary>
-    public static readonly PhysicalUnit Erg = new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(1e-7)), "erg", "erg");
+    public static readonly PhysicalUnit Erg = UnitTagMetadata.With(
+        unit: new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(1e-7)), "erg", "erg"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.CGS));
     /// <summary>**英热单位（1055.06 J）** / British thermal unit.</summary>
     /// <remarks>
     /// **1055.06 是 IT 卡路里制下的 BTU**；**热化学制是 1054.35，而两者都叫 BTU。**
@@ -53,8 +67,10 @@ public static class EnergyUnits {
     /// **1055.06 is the BTU on the IT calorie definition**; **the thermochemical one is 1054.35, and both are called BTU.**
     /// **0.07% apart — ignorable in a utility bill, not in a thermodynamic calculation.**
     /// </remarks>
-    public static readonly PhysicalUnit BritishThermalUnit =
-        new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(1055.06)), "british thermal unit", "BTU");
+    public static readonly PhysicalUnit BritishThermalUnit = UnitTagMetadata.With(
+        unit: new DerivedUnit(Joule.ScaleMultiply(Scale.Invoke(1055.06)), "british thermal unit", "BTU"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Imperial),
+        applicableDomains: UnitTagSets.Create(UnitDomains.MechanicalEngineering));
 
     /// <summary>**瓦时（千分之一千瓦时）** / Watt-hour, a thousandth of a kilowatt-hour.</summary>
     /// <remarks>
@@ -91,11 +107,11 @@ public static class EnergyUnits {
     public static readonly PhysicalUnit Gigaelectronvolt =
         new DerivedUnit(Electronvolt.ScaleMultiply(Scale.Giga), "gigaelectronvolt", "GeV");
 
-    private sealed class DerivedUnit : PhysicalUnit {
+    private sealed class DerivedUnit : DerivedPhysicalUnit {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol) { _inner = inner; _name = name; _symbol = symbol; }
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner) { _inner = inner; _name = name; _symbol = symbol; }
         public override string Name => _name;
         public override string Symbol => _symbol;
         public override DerivedQuantity Quantity => _inner.Quantity;

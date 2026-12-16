@@ -19,9 +19,13 @@ public static class PressureUnits {
     /// <summary>吉帕 / Gigapascal.</summary>
     public static readonly PhysicalUnit Gigapascal = new DerivedUnit(Pascal.ScaleMultiply(Scale.Giga), "gigapascal", "GPa");
     /// <summary>巴 / Bar (1 bar = 100000 Pa).</summary>
-    public static readonly PhysicalUnit Bar = new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(100000)), "bar", "bar");
+    public static readonly PhysicalUnit Bar = UnitTagMetadata.With(
+        unit: new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(100000)), "bar", "bar"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric));
     /// <summary>标准大气压 / Atmosphere (1 atm = 101325 Pa).</summary>
-    public static readonly PhysicalUnit Atmosphere = new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(101325)), "atmosphere", "atm");
+    public static readonly PhysicalUnit Atmosphere = UnitTagMetadata.With(
+        unit: new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(101325)), "atmosphere", "atm"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Traditional));
     // 以下 5 个一并补上：
     // Hectopascal / StandardAtmosphericPressure / MeterMercury / InchOfMercury / Millibar。
     //
@@ -47,8 +51,9 @@ public static class PressureUnits {
     // **so that mmHg being a thousandth of mHg is an identity rather than a coincidence.**
 
     /// <summary>百帕（10² Pa）/ Hectopascal.</summary>
-    public static readonly PhysicalUnit Hectopascal =
-        new DerivedUnit(Pascal.ScaleMultiply(Scale.Hecto), "hectopascal", "hPa");
+    public static readonly PhysicalUnit Hectopascal = UnitTagMetadata.With(
+        unit: new DerivedUnit(Pascal.ScaleMultiply(Scale.Hecto), "hectopascal", "hPa"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Meteorology));
 
     /// <summary>**标准大气压（101325 Pa）** / Standard atmospheric pressure.</summary>
     /// <remarks>
@@ -58,8 +63,9 @@ public static class PressureUnits {
  /// **Same value as `Atmosphere`, different name**: this implementation uses this one, this repo used `Atmosphere`.
  /// **Both stay, so the mercury derivations read like the implementation formula.**
     /// </remarks>
-    public static readonly PhysicalUnit StandardAtmosphericPressure =
-        new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(101325)), "standard atmosphere", "atm");
+    public static readonly PhysicalUnit StandardAtmosphericPressure = UnitTagMetadata.With(
+        unit: new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(101325)), "standard atmosphere", "atm"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Traditional));
 
     /// <summary>**米汞柱（0.76 m Hg = 1 atm，故为 101325 / 0.76 ≈ 133322.37 Pa）** / Meter of mercury.</summary>
     /// <remarks>
@@ -69,8 +75,9 @@ public static class PressureUnits {
     /// **Division here, not multiplication.** **A column of mercury 0.76 m tall weighs out exactly one standard
     /// atmosphere**, **so a metre of mercury is 1/0.76 = 1.3158 atmospheres, not 0.76 of one.**
     /// </remarks>
-    public static readonly PhysicalUnit MeterMercury =
-        new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(101325.0 / 0.76)), "meter mercury", "mHg");
+    public static readonly PhysicalUnit MeterMercury = UnitTagMetadata.With(
+        unit: new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(101325.0 / 0.76)), "meter mercury", "mHg"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Traditional));
 
     /// <summary>**英寸汞柱（mHg / 39.37）** / Inch of mercury.</summary>
     /// <remarks>
@@ -80,15 +87,19 @@ public static class PressureUnits {
     /// **Divided by how many inches fit in a metre (39.3700787), so an inch is smaller than a metre** —
     /// **the same direction as mHg. Weather reports quote this as `inHg`, about 3386.39 Pa.**
     /// </remarks>
-    public static readonly PhysicalUnit InchOfMercury =
-        new DerivedUnit(
+    public static readonly PhysicalUnit InchOfMercury = UnitTagMetadata.With(
+        unit: new DerivedUnit(
             Pascal.ScaleMultiply(Scale.Invoke(101325.0 / 0.76 / (1.0 / 0.0254))),
             "inch mercury",
-            "inHg");
+            "inHg"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.USCustomary, UnitAffiliations.Traditional),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Meteorology));
 
     /// <summary>**毫巴（Bar 的千分之一 = 100 Pa）** / Millibar.</summary>
-    public static readonly PhysicalUnit Millibar =
-        new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(100)), "millibar", "mbar");
+    public static readonly PhysicalUnit Millibar = UnitTagMetadata.With(
+        unit: new DerivedUnit(Pascal.ScaleMultiply(Scale.Invoke(100)), "millibar", "mbar"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Meteorology));
 
     /// <summary>**毫米汞柱（mHg 的千分之一）** / Millimeter of mercury.</summary>
     /// <remarks>
@@ -100,14 +111,16 @@ public static class PressureUnits {
     /// which made a thousandth a coincidence; derived, the relation is an identity.**
     /// **Changed; the literal used to be 133.322.**
     /// </remarks>
-    public static readonly PhysicalUnit MillimeterOfMercury =
-        new DerivedUnit(MeterMercury.ScaleMultiply(Scale.Invoke(0.001)), "millimeter mercury", "mmHg");
+    public static readonly PhysicalUnit MillimeterOfMercury = UnitTagMetadata.With(
+        unit: new DerivedUnit(MeterMercury.ScaleMultiply(Scale.Invoke(0.001)), "millimeter mercury", "mmHg"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Traditional),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Medicine));
 
-    private sealed class DerivedUnit : PhysicalUnit {
+    private sealed class DerivedUnit : DerivedPhysicalUnit {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol) { _inner = inner; _name = name; _symbol = symbol; }
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner) { _inner = inner; _name = name; _symbol = symbol; }
         public override string Name => _name;
         public override string Symbol => _symbol;
         public override DerivedQuantity Quantity => _inner.Quantity;

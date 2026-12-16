@@ -35,16 +35,18 @@ public static class AngularVelocityUnits
     /// **`Degree` is `π/180` radians**, **so degrees per second is not an integer fraction of radians per second** —
     /// **writing 1/360 makes "one degree per second" 0.00278 rad/s instead of 0.01745.**
     /// </remarks>
-    public static readonly PhysicalUnit DegreePerSecond = new DerivedUnit(
-        AngleUnits.Degree.Divide(SIBaseUnits.Second), "degrees per second", "deg/s");
+    public static readonly PhysicalUnit DegreePerSecond = UnitTagMetadata.With(
+        unit: new DerivedUnit(AngleUnits.Degree.Divide(SIBaseUnits.Second), "degrees per second", "deg/s"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.SICompatible),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Navigation, UnitDomains.MechanicalEngineering));
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

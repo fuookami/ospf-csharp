@@ -12,11 +12,13 @@ public static class SpeedUnits {
     public static readonly PhysicalUnit MetersPerSecond = new DerivedUnit(
         SIBaseUnits.Meter.Divide(SIBaseUnits.Second), "meters per second", "m/s");
     /// <summary>千米每小时 / Kilometers per hour.</summary>
-    public static readonly PhysicalUnit KilometersPerHour = new DerivedUnit(
-        LengthUnits.Kilometer.Divide(TimeUnits.Hour), "kilometers per hour", "km/h");
+    public static readonly PhysicalUnit KilometersPerHour = UnitTagMetadata.With(
+        unit: new DerivedUnit(LengthUnits.Kilometer.Divide(TimeUnits.Hour), "kilometers per hour", "km/h"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric));
     /// <summary>英里每小时 / Miles per hour.</summary>
-    public static readonly PhysicalUnit MilesPerHour = new DerivedUnit(
-        LengthUnits.Mile.Divide(TimeUnits.Hour), "miles per hour", "mph");
+    public static readonly PhysicalUnit MilesPerHour = UnitTagMetadata.With(
+        unit: new DerivedUnit(LengthUnits.Mile.Divide(TimeUnits.Hour), "miles per hour", "mph"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Imperial, UnitAffiliations.USCustomary));
     /// <summary>节 / Knot (1 kn = 1 nmi/h).</summary>
     public static readonly PhysicalUnit Knot = new DerivedUnit(
         LengthUnits.NauticalMile.Divide(TimeUnits.Hour), "knot", "kn");
@@ -37,14 +39,18 @@ public static class SpeedUnits {
     public static readonly PhysicalUnit CentimetersPerSecond = new DerivedUnit(
         LengthUnits.Centimeter.Divide(SIBaseUnits.Second), "centimeters per second", "cm/s");
     /// <summary>千米每秒 / Kilometers per second.</summary>
-    public static readonly PhysicalUnit KilometersPerSecond = new DerivedUnit(
-        LengthUnits.Kilometer.Divide(SIBaseUnits.Second), "kilometers per second", "km/s");
+    public static readonly PhysicalUnit KilometersPerSecond = UnitTagMetadata.With(
+        unit: new DerivedUnit(LengthUnits.Kilometer.Divide(SIBaseUnits.Second), "kilometers per second", "km/s"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Astronomy, UnitDomains.Astrophysics, UnitDomains.Aviation));
     /// <summary>英寸每秒 / Inches per second.</summary>
-    public static readonly PhysicalUnit InchesPerSecond = new DerivedUnit(
-        LengthUnits.Inch.Divide(SIBaseUnits.Second), "inches per second", "in/s");
+    public static readonly PhysicalUnit InchesPerSecond = UnitTagMetadata.With(
+        unit: new DerivedUnit(LengthUnits.Inch.Divide(SIBaseUnits.Second), "inches per second", "in/s"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Imperial, UnitAffiliations.USCustomary));
     /// <summary>英尺每秒 / Feet per second.</summary>
-    public static readonly PhysicalUnit FeetPerSecond = new DerivedUnit(
-        LengthUnits.Foot.Divide(SIBaseUnits.Second), "feet per second", "ft/s");
+    public static readonly PhysicalUnit FeetPerSecond = UnitTagMetadata.With(
+        unit: new DerivedUnit(LengthUnits.Foot.Divide(SIBaseUnits.Second), "feet per second", "ft/s"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Imperial, UnitAffiliations.USCustomary, UnitAffiliations.FPS),
+        applicableDomains: UnitTagSets.Create(UnitDomains.MechanicalEngineering));
 
     /// <summary>**马赫，按 340.3 m/s 折算** / Mach, at 340.3 m/s.</summary>
     /// <remarks>
@@ -54,8 +60,11 @@ public static class SpeedUnits {
  /// **This implementation uses 340.3, not 343** (343 is the speed of sound in dry air at 20 °C).
     /// **They differ by 0.8%** — **which at Mach 0.8 is 2 metres per second.**
     /// </remarks>
-    public static readonly PhysicalUnit Mach = new DerivedUnit(
-        SIBaseUnits.Meter.Divide(SIBaseUnits.Second).ScaleMultiply(Scale.Invoke(340.3)), "mach", "Ma");
+    public static readonly PhysicalUnit Mach = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            SIBaseUnits.Meter.Divide(SIBaseUnits.Second).ScaleMultiply(Scale.Invoke(340.3)), "mach", "Ma"),
+        affiliations: UnitTagSets.EmptyAffiliations,
+        applicableDomains: UnitTagSets.Create(UnitDomains.Aviation));
 
     /// <summary>**四个地区节，与四个地区海里配套** / Four regional knots, paired with the four regional miles.</summary>
     /// <remarks>
@@ -67,17 +76,21 @@ public static class SpeedUnits {
     /// international knot (1852 m/h) makes a voyage measured in UK miles disagree with a speed measured in UK knots** —
     /// **and both come out of this same machine, so nobody suspects either.**
     /// </remarks>
-    public static readonly PhysicalUnit FRKnot = new DerivedUnit(
-        LengthUnits.FRNauticalMile.Divide(TimeUnits.Hour), "French knot", "kn_FR");
+    public static readonly PhysicalUnit FRKnot = UnitTagMetadata.With(
+        unit: new DerivedUnit(LengthUnits.FRNauticalMile.Divide(TimeUnits.Hour), "French knot", "kn_FR"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Traditional));
     /// <inheritdoc cref="FRKnot" />
-    public static readonly PhysicalUnit UKKnot = new DerivedUnit(
-        LengthUnits.UKNauticalMile.Divide(TimeUnits.Hour), "UK knot", "kn_UK");
+    public static readonly PhysicalUnit UKKnot = UnitTagMetadata.With(
+        unit: new DerivedUnit(LengthUnits.UKNauticalMile.Divide(TimeUnits.Hour), "UK knot", "kn_UK"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Imperial, UnitAffiliations.Traditional));
     /// <inheritdoc cref="FRKnot" />
-    public static readonly PhysicalUnit RUKnot = new DerivedUnit(
-        LengthUnits.RUNauticalMile.Divide(TimeUnits.Hour), "Russian knot", "kn_RU");
+    public static readonly PhysicalUnit RUKnot = UnitTagMetadata.With(
+        unit: new DerivedUnit(LengthUnits.RUNauticalMile.Divide(TimeUnits.Hour), "Russian knot", "kn_RU"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Traditional));
     /// <inheritdoc cref="FRKnot" />
-    public static readonly PhysicalUnit USKnot = new DerivedUnit(
-        LengthUnits.USNauticalMile.Divide(TimeUnits.Hour), "US knot", "kn_US");
+    public static readonly PhysicalUnit USKnot = UnitTagMetadata.With(
+        unit: new DerivedUnit(LengthUnits.USNauticalMile.Divide(TimeUnits.Hour), "US knot", "kn_US"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.USCustomary, UnitAffiliations.Traditional));
 
     /// <summary>**光速，用光秒每秒表示** / Light speed, expressed as light seconds per second.</summary>
     /// <remarks>
@@ -92,11 +105,11 @@ public static class SpeedUnits {
         LengthUnits.LightSecond.Divide(SIBaseUnits.Second), "speed of light", "c");
 
 
-    private sealed class DerivedUnit : PhysicalUnit {
+    private sealed class DerivedUnit : DerivedPhysicalUnit {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol) { _inner = inner; _name = name; _symbol = symbol; }
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner) { _inner = inner; _name = name; _symbol = symbol; }
         public override string Name => _name;
         public override string Symbol => _symbol;
         public override DerivedQuantity Quantity => _inner.Quantity;

@@ -58,9 +58,9 @@ public static class QuantityOps {
                     $"Incomparable value: axis={axis}"));
         }
 
-        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity)) {
+        if (!lhs.Unit.Quantity.Equals(rhs.Unit.Quantity) || lhs.Unit.IsPoint != rhs.Unit.IsPoint) {
             return Results.Failed<Order>(new Err<ErrorCode>(ErrorCode.IllegalArgument,
-                $"Quantity dimension mismatch for comparison: axis={axis}, {lhs.Unit.Quantity.DimensionSymbol()} vs {rhs.Unit.Quantity.DimensionSymbol()}"));
+                $"Quantity dimension or point/difference role mismatch for comparison: axis={axis}"));
         }
 
         Result<Quantity<V>, ErrorCode, Error<ErrorCode>> converted = lhs.To(rhs.Unit);

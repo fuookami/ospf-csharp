@@ -32,16 +32,17 @@ public static class SurfaceDensityUnits
     /// **This unit is ubiquitous in textiles and paper** (paper weight is quoted in g/m²),
     /// **and it differs from `KilogramsPerSquareMeter` by one word and by 1000×.**
     /// </remarks>
-    public static readonly PhysicalUnit GramsPerSquareMeter = new DerivedUnit(
-        MassUnits.Gram.Divide(AreaUnits.SquareMeter), "grams per square meter", "g/m2");
+    public static readonly PhysicalUnit GramsPerSquareMeter = UnitTagMetadata.With(
+        unit: new DerivedUnit(MassUnits.Gram.Divide(AreaUnits.SquareMeter), "grams per square meter", "g/m2"),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Textile, UnitDomains.Printing));
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

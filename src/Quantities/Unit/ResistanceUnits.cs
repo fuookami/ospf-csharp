@@ -35,11 +35,11 @@ public static class ResistanceUnits {
     /// <summary>毫欧 / Milliohm.</summary>
     public static readonly PhysicalUnit Milliohm = new DerivedUnit(Ohm.ScaleMultiply(Scale.Milli), "milliohm", "mohm");
 
-    private sealed class DerivedUnit : PhysicalUnit {
+    private sealed class DerivedUnit : DerivedPhysicalUnit {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol) { _inner = inner; _name = name; _symbol = symbol; }
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner) { _inner = inner; _name = name; _symbol = symbol; }
         public override string Name => _name;
         public override string Symbol => _symbol;
         public override DerivedQuantity Quantity => _inner.Quantity;

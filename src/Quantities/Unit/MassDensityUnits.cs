@@ -47,13 +47,13 @@ public static class MassDensityUnits
     public static readonly PhysicalUnit GramsPerCubicCentimeter = new DerivedUnit(
         MassUnits.Gram.Divide(VolumeUnits.CubicCentimeter), "grams per cubic centimeter", "g/cm3");
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

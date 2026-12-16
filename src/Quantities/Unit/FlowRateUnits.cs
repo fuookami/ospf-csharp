@@ -37,13 +37,13 @@ public static class FlowRateUnits
     public static readonly PhysicalUnit LitersPerMinute = new DerivedUnit(
         VolumeUnits.Liter.Divide(TimeUnits.Minute), "liters per minute", "L/min");
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

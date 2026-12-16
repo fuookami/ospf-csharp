@@ -37,16 +37,19 @@ public static class TorqueUnits
     /// **`KilogramForce` is 9.80665 N** (1 kg under standard gravity), **not 1 N** —
     /// **writing 1 N makes every torque quoted in kgf·m off by 9.8×.**
     /// </remarks>
-    public static readonly PhysicalUnit KilogramForceMeter = new DerivedUnit(
-        ForceUnits.KilogramForce.Multiply(SIBaseUnits.Meter), "kilogram force meter", "kgf·m");
+    public static readonly PhysicalUnit KilogramForceMeter = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            ForceUnits.KilogramForce.Multiply(SIBaseUnits.Meter), "kilogram force meter", "kgf·m"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.Traditional),
+        applicableDomains: UnitTagSets.Create(UnitDomains.MechanicalEngineering));
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;

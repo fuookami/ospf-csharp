@@ -1,5 +1,6 @@
 #nullable enable
 
+using System.Collections.Generic;
 using Fuookami.Ospf.Math;
 using Fuookami.Ospf.Quantities.Dimension;
 
@@ -33,6 +34,8 @@ public static class SIBaseUnits {
         public override string Name => "meter";
         public override string Symbol => "m";
         public override DerivedQuantity Quantity => Dimensions.Length;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(
+            UnitAffiliations.Metric, UnitAffiliations.SI, UnitAffiliations.MKS, UnitAffiliations.MTS);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 
@@ -40,6 +43,8 @@ public static class SIBaseUnits {
         public override string Name => "kilogram";
         public override string Symbol => "kg";
         public override DerivedQuantity Quantity => Dimensions.Mass;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(
+            UnitAffiliations.Metric, UnitAffiliations.SI, UnitAffiliations.MKS);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 
@@ -47,6 +52,8 @@ public static class SIBaseUnits {
         public override string Name => "second";
         public override string Symbol => "s";
         public override DerivedQuantity Quantity => Dimensions.Time;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(
+            UnitAffiliations.Metric, UnitAffiliations.SI, UnitAffiliations.MKS, UnitAffiliations.CGS, UnitAffiliations.MTS);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 
@@ -54,6 +61,9 @@ public static class SIBaseUnits {
         public override string Name => "ampere";
         public override string Symbol => "A";
         public override DerivedQuantity Quantity => Dimensions.Current;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(
+            UnitAffiliations.Metric, UnitAffiliations.SI, UnitAffiliations.MKSA);
+        public override IReadOnlySet<UnitDomainTag> ApplicableDomains => UnitTagSets.Create(UnitDomains.ElectricalEngineering);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 
@@ -61,6 +71,8 @@ public static class SIBaseUnits {
         public override string Name => "kelvin";
         public override string Symbol => "K";
         public override DerivedQuantity Quantity => Dimensions.Temperature;
+        public override bool IsPoint => true;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.SI);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 
@@ -68,6 +80,8 @@ public static class SIBaseUnits {
         public override string Name => "mole";
         public override string Symbol => "mol";
         public override DerivedQuantity Quantity => Dimensions.AmountOfSubstance;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.SI);
+        public override IReadOnlySet<UnitDomainTag> ApplicableDomains => UnitTagSets.Create(UnitDomains.Chemistry);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 
@@ -75,6 +89,8 @@ public static class SIBaseUnits {
         public override string Name => "candela";
         public override string Symbol => "cd";
         public override DerivedQuantity Quantity => Dimensions.LuminousIntensity;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.SI);
+        public override IReadOnlySet<UnitDomainTag> ApplicableDomains => UnitTagSets.Create(UnitDomains.Photometry, UnitDomains.Optics);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 
@@ -82,6 +98,9 @@ public static class SIBaseUnits {
         public override string Name => "bit";
         public override string Symbol => "bit";
         public override DerivedQuantity Quantity => Dimensions.Information;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(UnitAffiliations.IEC);
+        public override IReadOnlySet<UnitDomainTag> ApplicableDomains => UnitTagSets.Create(
+            UnitDomains.Computing, UnitDomains.InformationTechnology, UnitDomains.Telecommunications);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 
@@ -89,6 +108,7 @@ public static class SIBaseUnits {
         public override string Name => "radian";
         public override string Symbol => "rad";
         public override DerivedQuantity Quantity => Dimensions.PlaneAngle;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.SI);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 
@@ -96,6 +116,8 @@ public static class SIBaseUnits {
         public override string Name => "steradian";
         public override string Symbol => "sr";
         public override DerivedQuantity Quantity => Dimensions.SolidAngle;
+        public override IReadOnlySet<UnitAffiliation> Affiliations => UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.SI);
+        public override IReadOnlySet<UnitDomainTag> ApplicableDomains => UnitTagSets.Create(UnitDomains.Photometry, UnitDomains.Optics);
         public override UnitConversionRule ConversionRule => new UnitConversionRule.Linear(Scale.Invoke(1));
     }
 }

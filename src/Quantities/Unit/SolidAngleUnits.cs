@@ -22,8 +22,10 @@ namespace Fuookami.Ospf.Quantities.Unit;
 public static class SolidAngleUnits
 {
     /// <summary>球面度 / Steradian.</summary>
-    public static readonly PhysicalUnit Steradian = new DerivedUnit(
-        SIBaseUnits.Meter.ScaleMultiply(Scale.Invoke(1.0)), "steradian", "sr");
+    public static readonly PhysicalUnit Steradian = UnitTagMetadata.With(
+        unit: new DerivedUnit(SIBaseUnits.Meter.ScaleMultiply(Scale.Invoke(1.0)), "steradian", "sr"),
+        affiliations: UnitTagSets.Create(UnitAffiliations.Metric, UnitAffiliations.SI),
+        applicableDomains: UnitTagSets.Create(UnitDomains.Photometry, UnitDomains.Optics));
 
     /// <summary>**平方度** / Square degree.</summary>
     /// <remarks>
@@ -33,16 +35,19 @@ public static class SolidAngleUnits
     /// **`0.00030461741978670857` is `(π/180)²`**, the square of one degree in radians.
     /// **The whole sphere is 41252.96 square degrees**, **and astronomy quotes sky coverage in it.**
     /// </remarks>
-    public static readonly PhysicalUnit SquareDegree = new DerivedUnit(
-        SIBaseUnits.Meter.ScaleMultiply(Scale.Invoke(0.00030461741978670857)), "square degree", "deg2");
+    public static readonly PhysicalUnit SquareDegree = UnitTagMetadata.With(
+        unit: new DerivedUnit(
+            SIBaseUnits.Meter.ScaleMultiply(Scale.Invoke(0.00030461741978670857)), "square degree", "deg2"),
+        affiliations: UnitTagSets.EmptyAffiliations,
+        applicableDomains: UnitTagSets.Create(UnitDomains.Astronomy, UnitDomains.Astrophysics));
 
-    private sealed class DerivedUnit : PhysicalUnit
+    private sealed class DerivedUnit : DerivedPhysicalUnit
     {
         private readonly PhysicalUnit _inner;
         private readonly string _name;
         private readonly string _symbol;
 
-        public DerivedUnit(PhysicalUnit inner, string name, string symbol)
+        public DerivedUnit(PhysicalUnit inner, string name, string symbol) : base(inner)
         {
             _inner = inner;
             _name = name;
